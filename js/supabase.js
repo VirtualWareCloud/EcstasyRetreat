@@ -4,12 +4,22 @@
 
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-// ✅ Supabase Project Credentials
-const SUPABASE_URL = "https://jeregnymrknddwbbbvrm.supabase.co";
-const SUPABASE_ANON_KEY =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImplcmVnbnltcmtuZGR3YmJidnJtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ3NjE1NjYsImV4cCI6MjA4MDMzNzU2Nn0.ND3YBaXYoghIrPlfKxe6Yy1NipMYVta__XeEIROA0X8";
+// NOTE:
+// - Never hardcode Supabase credentials in source control.
+// - `window.__ECSTASY_CONFIG__` should be provided by a non-committed runtime config file.
+// - We intentionally support optional `window.ENV` for local tooling compatibility.
+const runtimeConfig = window.__ECSTASY_CONFIG__ || window.ENV || {};
+const SUPABASE_URL = runtimeConfig.SUPABASE_URL;
+const SUPABASE_ANON_KEY = runtimeConfig.SUPABASE_ANON_KEY;
 
-// ✅ Create Supabase Client
+if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+  // Friendly actionable message for users and developers instead of failing silently.
+  const guidance =
+    "Supabase is not configured. Add SUPABASE_URL and SUPABASE_ANON_KEY to your local runtime config and refresh the page.";
+  console.error(`❌ ${guidance}`);
+  alert(guidance);
+  throw new Error(guidance);
+}
+
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
 console.log("✅ Supabase connected successfully");
