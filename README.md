@@ -248,8 +248,8 @@ README.md
 # 🚀 Deployment Instructions
 
 ### GitHub Pages
-1. Commit all files  
-2. Go to **Settings → Pages**  
+1. Commit all files
+2. Go to **Settings → Pages**
 3. Select:
 ```
 Branch: main
@@ -257,10 +257,33 @@ Folder: root
 ```
 Your site auto-publishes.
 
+### Pushing to the `EcstacyRetreat2026` GitHub Repository
+Use these steps to publish the local codebase to the provided remote:
+
+1. Ensure your work is committed locally:
+   ```bash
+   git status
+   git add <files>
+   git commit -m "feat: describe your changes"
+   ```
+2. Add the remote (run once per machine):
+   ```bash
+   git remote add origin https://github.com/chocolateflexonline-cloud/EcstacyRetreat2026.git
+   ```
+   If the remote already exists, update it instead:
+   ```bash
+   git remote set-url origin https://github.com/chocolateflexonline-cloud/EcstacyRetreat2026.git
+   ```
+3. Push the current branch (e.g., `work`) to GitHub and set the upstream:
+   ```bash
+   git push -u origin $(git branch --show-current)
+   ```
+4. For subsequent pushes on the same branch, a simple `git push` is sufficient.
+
 ---
 
 # 🔮 Future Enhancements
-- Integrated secure payments (PayFast / Stripe)  
+- Integrated secure payments (PayFast / Stripe)
 - Therapist chat inbox  
 - Ratings + reviews system  
 - AI-powered therapist matching  
@@ -272,3 +295,74 @@ Your site auto-publishes.
 Designed for:  
 **Ecstasy Retreat — Sensual Luxury Experience**  
 © 2025 Elite Companionship
+---
+
+# 🔧 Setup & Environment
+
+## Prerequisites
+- Node.js 20+
+- npm 10+
+- Supabase project (URL + anon key)
+
+## Environment Variables (Required)
+This project no longer stores Supabase values in committed source files.
+
+1. Copy examples:
+   ```bash
+   cp .env.example .env
+   cp js/runtime-config.example.js js/runtime-config.js
+   ```
+2. Set values in `js/runtime-config.js`:
+   - `SUPABASE_URL`
+   - `SUPABASE_ANON_KEY`
+
+If these values are missing, the app now shows a friendly setup error instead of failing silently.
+
+## Local Development
+Static pages can be served with any local web server.
+
+Example:
+```bash
+python -m http.server 8080
+```
+Then open `http://localhost:8080`.
+
+## Frontend App (if using `/frontend`)
+```bash
+cd frontend
+npm install
+npm run build
+npm test -- --watchAll=false
+```
+
+## Deployment
+- Static site: GitHub Pages / Vercel / Netlify
+- Ensure `js/runtime-config.js` is created in the deployed environment with correct values.
+
+## Admin Usage
+1. Sign in with a user that has `admin` role in Supabase metadata.
+2. Access `admin_dashboard.html`.
+3. Review and update bookings by status.
+
+## Pushing to the `EcstacyRetreat2026` GitHub Repository
+Use these steps to publish to:
+`https://github.com/chocolateflexonline-cloud/EcstacyRetreat2026.git`
+
+1. Verify current branch:
+   ```bash
+   git branch --show-current
+   ```
+2. Add/update remote:
+   ```bash
+   git remote add origin https://github.com/chocolateflexonline-cloud/EcstacyRetreat2026.git
+   # if origin already exists:
+   git remote set-url origin https://github.com/chocolateflexonline-cloud/EcstacyRetreat2026.git
+   ```
+3. Push:
+   ```bash
+   git push -u origin $(git branch --show-current)
+   ```
+4. Future pushes:
+   ```bash
+   git push
+   ```
